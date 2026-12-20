@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hh.kz · Поиск работы</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><div class="nav wrap">
+<a class="brand" href="/" aria-label="Главная"><span class="mark">hh</span><span class="brand-kz">.kz</span></a>
+<nav class="navlinks"><button class="nav-active" id="jobsNav">Поиск работы</button><button id="employerNav">Для работодателей</button></nav>
+<div class="nav-actions"><button class="icon-btn fav-nav" id="favoritesNav" aria-label="Избранное"></button><button class="login" id="loginBtn">Войти</button><button class="primary publish" id="publishBtn">Разместить вакансию</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner">
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 390 225" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="card" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf4ff"/></linearGradient><linearGradient id="red" x2="1" y2="1"><stop stop-color="#ff7766"/><stop offset="1" stop-color="#ef4036"/></linearGradient><filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#6689c4" flood-opacity=".22"/></filter></defs>
+<circle cx="215" cy="112" r="98" fill="#d8e6ff"/><circle cx="215" cy="112" r="77" fill="#c9dcff"/>
+<path d="M35 144c45-89 248-139 324-94M52 184c77 35 246 17 304-46" fill="none" stroke="#b6cef4" stroke-width="2" stroke-dasharray="5 7"/>
+<g transform="translate(106 29) rotate(-9 78 81)" filter="url(#shadow)"><rect width="155" height="164" rx="16" fill="url(#card)"/><rect x="16" y="18" width="37" height="37" rx="11" fill="#dceaff"/><circle cx="34.5" cy="32" r="7" fill="#6795ea"/><path d="M22 48c2-13 23-13 25 0" fill="#6795ea"/><rect x="65" y="23" width="70" height="8" rx="4" fill="#91b1ee"/><rect x="65" y="37" width="49" height="6" rx="3" fill="#d3e0f7"/><rect x="17" y="74" width="119" height="7" rx="3.5" fill="#c1d5f7"/><rect x="17" y="89" width="99" height="7" rx="3.5" fill="#d6e3f9"/><rect x="17" y="104" width="112" height="7" rx="3.5" fill="#d6e3f9"/><rect x="17" y="126" width="58" height="20" rx="10" fill="#e5efff"/></g>
+<g transform="translate(230 106) rotate(10 54 42)" filter="url(#shadow)"><path d="M34 15V9a7 7 0 0 1 7-7h22a7 7 0 0 1 7 7v6" fill="none" stroke="#bf3932" stroke-width="7"/><rect x="0" y="16" width="108" height="65" rx="13" fill="url(#red)"/><path d="M0 39c32 15 77 15 108 0" fill="none" stroke="#d44237" stroke-width="2"/><rect x="45" y="40" width="18" height="13" rx="4" fill="#ffe3a5"/></g>
+<g fill="#7ea6ec"><path d="M74 52l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="345" cy="87" r="4"/><circle cx="81" cy="157" r="4"/></g><path d="M308 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f5a55a"/>
+</svg></div>
+<div class="hero-copy"><div class="eyebrow"><span class="dot"></span> ПЛАТФОРМА ВАКАНСИЙ</div><h1>Работа в Казахстане</h1><p>Найдите работу, которая подходит именно вам</p></div>
+<form id="searchForm" class="searchbar"><div class="search-field"><span class="field-icon" data-icon="search"></span><input id="query" placeholder="Профессия, должность или компания" autocomplete="off"></div><div class="city-field"><span class="field-icon" data-icon="pin"></span><select id="city" aria-label="Город"><option value="">Весь Казахстан</option><option>Алматы</option><option>Астана</option><option>Караганда</option><option>Темиртау</option><option>Атырау</option><option>Шымкент</option></select></div><button class="primary search-btn" type="submit">Найти</button></form>
+</div></section>
+<div class="wrap content">
+<section class="quick"><div class="section-label">Быстрый поиск</div><div class="chips" id="chips"></div></section>
+<section class="results"><div class="results-head"><div><div class="eyebrow muted">КАТАЛОГ ВАКАНСИЙ</div><h2 id="resultsTitle">Подходящие вакансии</h2><div class="count" id="count"></div></div><div class="result-tools"><button id="filterToggle" class="filter-toggle" aria-expanded="false">Фильтры</button><label class="sort"> <span data-icon="sort"></span><select id="sort" aria-label="Сортировка"><option value="new">Сначала свежие</option><option value="salary">По зарплате</option></select></label></div></div>
+<div class="layout"><div id="cards" class="cards"></div>
+<aside class="filters"><div class="filter-head"><h3>Фильтры</h3><button id="resetFilters">Сбросить</button></div>
+<div class="filter-group"><h4>Зарплата</h4><label class="salary-input"><span>от</span><input type="number" id="salary" placeholder="например, 300 000" min="0"><span>₸</span></label><label class="check"><input id="salaryOnly" type="checkbox"> Только с зарплатой</label></div>
+<div class="filter-group"><h4>Опыт работы</h4><div id="experienceFilters"></div></div>
+<div class="filter-group"><h4>Формат работы</h4><div id="formatFilters"></div></div>
+</aside></div></section>
+</div></main>
+<footer class="wrap footer">hh.kz <span>Демонстрационный MVP · Вакансии вымышлены</span></footer>
+<dialog id="modal"><div class="modal-inner"><button class="close" id="closeModal" aria-label="Закрыть">×</button><div id="modalContent"></div></div></dialog>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
